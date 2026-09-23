@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKON Haven - The TAKON Method Prototype</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #0d9488;
+      --accent-hover: #14b8a6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .domain-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .domain-btn {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .domain-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .framework-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .core-q {
+      background-color: rgba(13, 148, 136, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .audio-player {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-info h4 {
+      font-size: 0.9rem;
+    }
+
+    .audio-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .ebook-link {
+      display: block;
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TAKON HAVEN</h1>
+    <p>The TAKON Method & Framework</p>
+  </header>
+
+  <div class="section-title">Select Life Domain</div>
+  <div class="domain-selector">
+    <button class="domain-btn active" onclick="switchDomain('parenting')">Parenting</button>
+    <button class="domain-btn" onclick="switchDomain('relationship')">Relationships</button>
+    <button class="domain-btn" onclick="switchDomain('trauma')">Trauma & Healing</button>
+    <button class="domain-btn" onclick="switchDomain('workplace')">Workplace</button>
+  </div>
+
+  <div id="framework-container">
+    <!-- Framework content dynamically populates here -->
+  </div>
+
+  <a href="#" class="ebook-link" id="ebook-btn">📖 Access Companion E-Book Chapter</a>
+
+  <footer>
+    <p>© 2026 TAKON Haven Ecosystem. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const domainData = {
+      parenting: {
+        ebook: "Parenting Chapter: Navigating Emotional Overwhelm",
+        steps: [
+          {
+            badge: "T — TRIGGER / TRAUMA",
+            title: "What happened?",
+            question: "“What happened to me?”",
+            desc: "Losing temper repeatedly with a child over minor issues during evening routines.",
+            audio: "Parenting Reset Meditation"
+          },
+          {
+            badge: "A — AWARENESS",
+            title: "What is happening inside me?",
+            question: "“What is this doing to me?”",
+            desc: "Recognizing physical chest tightness, guilt, and feeling helpless right before shouting.",
+            audio: null
+          },
+          {
+            badge: "K — KNOWLEDGE",
+            title: "Why might this be happening?",
+            question: "“Why might I be experiencing this?”",
+            desc: "Exploring parental stress fatigue, over-stimulation, and learned communication models from childhood.",
+            audio: null
+          },
+          {
+            badge: "O — OPTIONS / OPPORTUNITY",
+            title: "What can I do differently?",
+            question: "“What are my choices?”",
+            desc: "Option A: Regulate first (take 3 deep breaths).\nOption B: Use a lower tone script.\nOption C: Communicate boundaries safely.",
+            audio: null
+          },
+          {
+            badge: "N — NEXT",
+            title: "What do I do right now?",
+            question: "“What is my next appropriate step?”",
+            desc: "Next 5 Minutes: Complete a 60-second breathing exercise before re-entering the room.",
+            audio: null
+          }
+        ]
+      },
+      relationship: {
+        ebook: "Relationships Chapter: Breaking Communication Cycles",
+        steps: [
+          {
+            badge: "T — TRIGGER / TRAUMA",
+            title: "What happened?",
+            question: "“What happened to me?”",
+            desc: "Partner withdrew during a disagreement, causing intense fear and urge to pursue or argue.",
+            audio: "Couples Calm & Grounding Audio"
+          },
+          {
+            badge: "A — AWARENESS",
+            title: "What is happening inside me?",
+            question: "“What is this doing to me?”",
+            desc: "Realizing that partner's withdrawal triggers a deep history of feeling rejected or abandoned.",
+            audio: null
+          },
+          {
+            badge: "K — KNOWLEDGE",
+            title: "Why might this be happening?",
+            question: "“Why might I be experiencing this?”",
+            desc: "Understanding anxious/avoidant attachment loops, projection, and defensive reactivity.",
+            audio: null
+          },
+          {
+            badge: "O — OPTIONS / OPPORTUNITY",
+            title: "What can I do differently?",
+            question: "“What are my choices?”",
+            desc: "Option A: Pause communication for 20 minutes.\nOption B: Express needs without accusation using 'I' statements.",
+            audio: null
+          },
+          {
+            badge: "N — NEXT",
+            title: "What do I do right now?",
+            question: "“What is my next appropriate step?”",
+            desc: "Next 24 Hours: Write down feelings in the TAKON Journal before initiating the next conversation.",
+            audio: null
+          }
+        ]
+      },
+      trauma: {
+        ebook: "Trauma Chapter: Understanding Nervous System Regulation",
+        steps: [
+          {
+            badge: "T — TRIGGER / TRAUMA",
+            title: "What happened?",
+            question: "“What happened to me?”",
+            desc: "Unexpected loud noise or conflict caused a sudden panic response and sense of danger.",
+            audio: "Somatic Trauma Relief Track"
+          },
+          {
+            badge: "A — AWARENESS",
+            title: "What is happening inside me?",
+            question: "“What is this doing to me?”",
+            desc: "Noticing hyper-vigilance, rapid heart rate, and an impulse to run or freeze.",
+            audio: null
+          },
+          {
+            badge: "K — KNOWLEDGE",
+            title: "Why might this be happening?",
+            question: "“Why might I be experiencing this?”",
+            desc: "Learning about sympathetic nervous system activation, trauma responses, and conditioning.",
+            audio: null
+          },
+          {
+            badge: "O — OPTIONS / OPPORTUNITY",
+            title: "What can I do differently?",
+            question: "“What are my choices?”",
+            desc: "Option A: Somatic grounding exercise.\nOption B: Environmental safety check.\nOption C: Reach out to a support contact.",
+            audio: null
+          },
+          {
+            badge: "N — NEXT",
+            title: "What do I do right now?",
+            question: "“What is my next appropriate step?”",
+            desc: "Next 5 Minutes: Practice 5-4-3-2-1 sensory grounding to return to the present.",
+            audio: null
+          }
+        ]
+      },
+      workplace: {
+        ebook: "Workplace Chapter: Managing Imposter Syndrome & Burnout",
+        steps: [
+          {
+            badge: "T — TRIGGER / TRAUMA",
+            title: "What happened?",
+            question: "“What happened to me?”",
+            desc: "Received critical feedback during a team meeting, leading to intense self-doubt.",
+            audio: "Workplace Confidence & Focus Track"
+          },
+          {
+            badge: "A — AWARENESS",
+            title: "What is happening inside me?",
+            question: "“What is this doing to me?”",
+            desc: "Recognizing thoughts like 'I am not qualified' and bodily tension in shoulders and jaw.",
+            audio: null
+          },
+          {
+            badge: "K — KNOWLEDGE",
+            title: "Why might this be happening?",
+            question: "“Why might I be experiencing this?”",
+            desc: "Exploring cognitive distortions, perfectionism, and workplace imposter phenomenon.",
+            audio: null
+          },
+          {
+            badge: "O — OPTIONS / OPPORTUNITY",
+            title: "What can I do differently?",
+            question: "“What are my choices?”",
+            desc: "Option A: Separate objective facts from emotional interpretations.\nOption B: Seek clear clarification.",
+            audio: null
+          },
+          {
+            badge: "N — NEXT",
+            title: "What do I do right now?",
+            question: "“What is my next appropriate step?”",
+            desc: "Next 7 Days: Track objective achievements in the TAKON reflection journal.",
+            audio: null
+          }
+        ]
+      }
+    };
+
+    function renderDomain(domainKey) {
+      const data = domainData[domainKey];
+      const container = document.getElementById("framework-container");
+      const ebookBtn = document.getElementById("ebook-btn");
+
+      ebookBtn.innerText = "📖 " + data.ebook;
+
+      container.innerHTML = data.steps.map(step => `
+        <div class="framework-card">
+          <span class="step-badge">${step.badge}</span>
+          <h3 class="step-title">${step.title}</h3>
+          <div class="core-q">${step.question}</div>
+          <p class="step-desc">${step.desc.replace(/\n/g, '<br>')}</p>
+          ${step.audio ? `
+            <div class="audio-player">
+              <button class="play-btn">▶</button>
+              <div class="audio-info">
+                <h4>${step.audio}</h4>
+                <p>Therapeutic Audio Track • TAKON Music Engine</p>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function switchDomain(domainKey) {
+      document.querySelectorAll('.domain-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderDomain(domainKey);
+    }
+
+    // Initial render
+    renderDomain('parenting');
+  </script>
+</body>
+</html>

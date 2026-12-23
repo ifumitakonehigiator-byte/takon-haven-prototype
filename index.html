@@ -1,31 +1,355 @@
-takon-haven-prototype/
-├── archive/
-│   └── legacy-flashcard/
-│       └── index.html                  # Preserved original prototype (do not delete)
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx                  # Global metadata, header, footer, safeguarding bar
-│   │   ├── page.tsx                    # Home (hero, 6 pillars, initial collections, TAKON overview)
-│   │   ├── about/page.tsx              # About Takon Haven
-│   │   ├── pillars/page.tsx            # Our Six Pillars
-│   │   ├── topics/page.tsx             # Complete 12-area Topics & Areas of Life directory
-│   │   ├── takon-framework/page.tsx    # TAKON Framework deep dive
-│   │   ├── library/page.tsx            # Knowledge Library
-│   │   ├── academy/page.tsx            # Learning Academy
-│   │   ├── workshops/page.tsx          # Workshops and Programmes
-│   │   ├── research/page.tsx           # Research and Publications
-│   │   ├── guidance/page.tsx           # Guidance and Support
-│   │   ├── resources/page.tsx          # Resource Directory
-│   │   ├── ask-takon/page.tsx          # Controlled Q&A / retrieval (no therapy claims)
-│   │   ├── contact/page.tsx            # Contact
-│   │   └── safeguarding/page.tsx       # Privacy, safeguarding and referral information
-│   ├── components/
-│   │   ├── SiteHeader.tsx
-│   │   ├── SiteFooter.tsx
-│   │   └── TopicCard.tsx
-│   └── data/
-│       └── takonData.ts                # Pillars, TAKON stages, 12 areas, 6 launch collections, routes
-├── next.config.ts
-├── package.json
-├── tsconfig.json
-└── README.md
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takon Haven — Human Development &amp; Life Navigation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent-bg: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--primary-dark); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 0.75rem; }
+    h2 { font-size: 1.45rem; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    p { color: var(--muted); }
+    .hero p { max-width: 680px; margin-bottom: 1.25rem; font-size: 1.02rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.55rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .section { margin-top: 2.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+    }
+    .search-bar {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      font-size: 0.95rem;
+      margin: 0.75rem 0 0.5rem;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .notice {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Takon Haven</div>
+      <nav aria-label="Main navigation">
+        <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+        <button class="nav-btn" onclick="showPage('pillars', this)">Six Pillars</button>
+        <button class="nav-btn" onclick="showPage('topics', this)">Topics (12)</button>
+        <button class="nav-btn" onclick="showPage('takon', this)">TAKON Framework</button>
+        <button class="nav-btn" onclick="showPage('ask', this)">Ask Takon</button>
+        <button class="nav-btn" onclick="showPage('safeguarding', this)">Safeguarding</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow">Human Development · Psychological Education · Life Navigation</div>
+        <h1>Evidence-informed navigation for real human complexity.</h1>
+        <p>
+          Takon Haven makes psychological and human-development knowledge accessible and practical across
+          parenting, family life, trauma literacy, stress, relationships, financial wellbeing, work, culture,
+          and community development.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goTo('topics')">Explore 12 Topic Areas</button>
+          <button class="btn" onclick="goTo('takon')">TAKON Framework</button>
+          <button class="btn" onclick="goTo('ask')">Ask Takon (Q&amp;A)</button>
+        </div>
+      </div>
+      <div class="section">
+        <h2>First Six Public Collections</h2>
+        <p>Prioritised collections for the initial rollout of Takon Haven.</p>
+        <div class="grid" id="homeCollections"></div>
+      </div>
+    </section>
+
+    <section id="pillars" class="page">
+      <h2>Our Six Institutional Pillars</h2>
+      <p>One integrated institution — not six separate applications.</p>
+      <div class="grid" id="pillarsGrid"></div>
+    </section>
+
+    <section id="topics" class="page">
+      <h2>Topics and Areas of Life (12)</h2>
+      <p>Complete architecture covering interconnected areas of human life.</p>
+      <input type="text" id="topicSearch" class="search-bar" placeholder="Search topics (e.g. parenting, stress, finance)..." oninput="renderTopics()" />
+      <div class="filter-row">
+        <button class="btn btn-primary" id="filterAll" onclick="setTopicFilter('all')">All 12 Areas</button>
+        <button class="btn" id="filterLaunch" onclick="setTopicFilter('launch')">Priority Launch (6)</button>
+      </div>
+      <div class="grid" id="topicsGrid"></div>
+    </section>
+
+    <section id="takon" class="page">
+      <h2>The TAKON Framework</h2>
+      <p>
+        Psychological accuracy matters: adversity, everyday distress, conditioned triggers, and trauma are
+        distinct experiences and are not treated as identical.
+      </p>
+      <div class="grid" id="takonGrid"></div>
+    </section>
+
+    <section id="ask" class="page">
+      <h2>Ask Takon (Reviewed Educational Q&amp;A)</h2>
+      <div class="notice">
+        <strong>Boundary Notice:</strong> This initial version uses reviewed educational answers only.
+        It is <strong>not</strong> therapy, medical advice, or an emergency crisis service.
+      </div>
+      <input type="text" id="qaSearch" class="search-bar" placeholder="Search a question (e.g. trauma, burnout, parenting)..." oninput="renderQA()" />
+      <div class="grid" id="qaGrid"></div>
+    </section>
+
+    <section id="safeguarding" class="page">
+      <h2>Privacy, Safeguarding &amp; Referrals</h2>
+      <div class="card" style="margin-top:1rem;">
+        <h3>Educational Scope</h3>
+        <p>Takon Haven provides evidence-informed education and life-navigation tools. It does not replace licensed clinicians, legal advisors, or emergency responders.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <h3>Immediate Danger or Crisis</h3>
+        <p>If you or someone else is in immediate danger, contact your local emergency services, a trusted healthcare facility, or a qualified mental health professional in your area right away.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <h3>Data &amp; Privacy</h3>
+        <p>This prototype stores no personal data and requires no account login. Future interactive features will handle any server-side integrations securely without exposing API keys in public code.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Takon Haven</strong> — Prototype architecture (takon-haven-prototype). Educational content only; not a counselling clinic.
+  </footer>
+
+  <script>
+    const pillars = [
+      { n: 1, title: "Guidance and Support", desc: "Helps individuals map options and proportionate next steps without replacing clinical care." },
+      { n: 2, title: "Learning Academy", desc: "Structured educational modules and programmes across human-development topics." },
+      { n: 3, title: "Research and Publications", desc: "Plain-language research summaries, syntheses, and working notes." },
+      { n: 4, title: "Community Outreach", desc: "Workshops and dialogues for families, schools, and local communities." },
+      { n: 5, title: "Professional Development", desc: "Training frameworks for educators, leaders, and helping professionals." },
+      { n: 6, title: "Digital Services", desc: "Knowledge libraries, resource directories, and controlled Ask Takon retrieval." }
+    ];
+
+    const topics = [
+      { title: "Parenting and Family Life", launch: true, desc: "Parenting, motherhood, fatherhood, parenting styles, child development, parenting burnout, and family dynamics." },
+      { title: "Trauma and Life Experiences", launch: true, desc: "Childhood adversity, adult trauma, triggers, neglect, abuse, grief, recovery, and resilience." },
+      { title: "Stress, Burnout and Wellbeing", launch: true, desc: "Everyday stress, chronic stress, parenting stress, workplace stress, emotional exhaustion, and burnout." },
+      { title: "Relationships and Human Behaviour", launch: true, desc: "Marriage, friendships, communication, boundaries, conflict, attachment, and interpersonal behaviour." },
+      { title: "Financial Wellbeing and Human Behaviour", launch: true, desc: "Financial stress, money habits, financial literacy, decision-making, family finances, and financial conflict." },
+      { title: "Workplace and Organisational Wellbeing", launch: true, desc: "Leadership, workplace relationships, employee wellbeing, organisational culture, and psychological safety." },
+      { title: "Personal Development", launch: false, desc: "Identity, self-awareness, confidence, motivation, emotional intelligence, habits, and resilience." },
+      { title: "Mental and Emotional Wellbeing", launch: false, desc: "Anxiety, depression awareness, grief, loneliness, emotional regulation, and help-seeking." },
+      { title: "Society, Culture and Community", launch: false, desc: "Social expectations, gender roles, stigma, cultural influences, and community wellbeing." },
+      { title: "Education and Human Development", launch: false, desc: "Learning, student wellbeing, academic persistence, and lifelong learning." },
+      { title: "Digital Life and Technology", launch: false, desc: "Social media, digital wellbeing, online safety, AI, and human behaviour." },
+      { title: "Life Transitions", launch: false, desc: "Parenthood, marriage, career changes, separation, bereavement, ageing, and major life changes." }
+    ];
+
+    const takonStages = [
+      { letter: "T", name: "Trauma / Trigger", desc: "Identify what is activating a response, distinguishing adversity, distress, triggers, and trauma accurately." },
+      { letter: "A", name: "Awareness", desc: "Notice bodily signals, thoughts, and relational or environmental patterns before reacting automatically." },
+      { letter: "K", name: "Knowledge", desc: "Apply evidence-informed psychological and developmental concepts to understand what is happening." },
+      { letter: "O", name: "Options / Opportunity", desc: "Map realistic choices within personal, relational, financial, or workplace constraints." },
+      { letter: "N", name: "Next Step / Navigation", desc: "Select one proportionate, practical action or appropriate professional referral." }
+    ];
+
+    const faqs = [
+      { q: "Is every unpleasant experience trauma?", a: "No. Psychological accuracy means distinguishing everyday adversity, temporary distress, conditioned triggers, and clinical trauma." },
+      { q: "What is Ask Takon designed to do?", a: "Provide concise, structured, evidence-informed educational answers from reviewed materials—never unrestricted psychological or medical advice." },
+      { q: "How should I use the TAKON Framework?", a: "Work through T -> A -> K -> O -> N sequentially to pause, understand a challenge clearly, explore realistic options, and choose a safe next step." },
+      { q: "What are the first priority collections?", a: "Parenting and Family, Trauma and Life Experiences, Stress and Wellbeing, Relationships, Financial Wellbeing, and Work and Leadership." }
+    ];
+
+    let topicFilter = "all";
+
+    function showPage(id, btn) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function goTo(id) {
+      const btn = Array.from(document.querySelectorAll(".nav-btn")).find(b => b.getAttribute("onclick").includes("'" + id + "'"));
+      showPage(id, btn);
+    }
+
+    function setTopicFilter(mode) {
+      topicFilter = mode;
+      document.getElementById("filterAll").className = mode === "all" ? "btn btn-primary" : "btn";
+      document.getElementById("filterLaunch").className = mode === "launch" ? "btn btn-primary" : "btn";
+      renderTopics();
+    }
+
+    function renderTopics() {
+      const q = document.getElementById("topicSearch").value.toLowerCase();
+      const filtered = topics.filter(t => {
+        const matchMode = topicFilter === "all" || t.launch;
+        const matchText = t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+        return matchMode && matchText;
+      });
+      document.getElementById("topicsGrid").innerHTML = filtered.map(t => `
+        <article class="card">
+          ${t.launch ? '<span class="badge">Priority Launch</span>' : '<span class="badge" style="background:#f1f5f9;color:#475569;">Planned</span>'}
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </article>
+      `).join("") || "<p>No matching topics found.</p>";
+    }
+
+    function renderQA() {
+      const q = document.getElementById("qaSearch").value.toLowerCase();
+      const filtered = faqs.filter(item => item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
+      document.getElementById("qaGrid").innerHTML = filtered.map(item => `
+        <article class="card">
+          <h3>${item.q}</h3>
+          <p>${item.a}</p>
+        </article>
+      `).join("") || "<p>No matching reviewed answers found.</p>";
+    }
+
+    document.getElementById("homeCollections").innerHTML = topics.filter(t => t.launch).map(t => `
+      <article class="card">
+        <span class="badge">Launch Collection</span>
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("pillarsGrid").innerHTML = pillars.map(p => `
+      <article class="card">
+        <span class="badge">Pillar 0${p.n}</span>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("takonGrid").innerHTML = takonStages.map(s => `
+      <article class="card">
+        <span class="badge">${s.letter} — ${s.name}</span>
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+      </article>
+    `).join("");
+
+    renderTopics();
+    renderQA();
+  </script>
+</body>
+</html>
